@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
 async function loadUserInfo() {
     try {
         const token = localStorage.getItem('token');
-        const response = await fetch('/api/auth/profile', {
+        const response = await fetch(`${config.apiUrl}/auth/profile`, {
             headers: { 'Authorization': 'Bearer ' + token }
         });
         const data = await response.json();
@@ -33,7 +33,7 @@ let notes = [];
 async function loadNotes() {
     try {
         const token = localStorage.getItem('token');
-        const response = await fetch('/api/notes', {
+        const response = await fetch(`${config.apiUrl}/notes`, {
             headers: { 'Authorization': 'Bearer ' + token }
         });
         const data = await response.json();

@@ -36,7 +36,7 @@ if (loginForm) {
     const password = document.getElementById("password").value;
 
     try {
-      const res = await fetch(`${config.apiUrl}/auth/login`, {
+            const res = await fetch(`${config.apiUrl}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password })
@@ -68,7 +68,7 @@ if (signupForm) {
       const email = document.getElementById("newEmail").value;
       const password = document.getElementById("newPassword").value;
 
-      const res = await fetch("/api/auth/register", {
+      const res = await fetch(`${config.apiUrl}/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, email, password })
@@ -95,7 +95,7 @@ async function loadProfile() {
     document.getElementById("currentInfo").innerText = "Not logged in";
     return;
   }
-  const res = await fetch("/api/auth/profile", {
+  const res = await fetch(`${config.apiUrl}/auth/profile`, {
     headers: { "Authorization": "Bearer " + token }
   });
   const data = await res.json();
