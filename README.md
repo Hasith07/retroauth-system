@@ -51,6 +51,20 @@ node server.js
 - Secure password update system
 - Protected routes
 
+## Deployment
+
+This application can be easily deployed to Render.com:
+
+1. Fork this repository
+2. Create a new Web Service on Render
+3. Connect your GitHub repository
+4. Use the following settings:
+   - Build Command: `npm install`
+   - Start Command: `npm start`
+5. Add the following environment variables:
+   - `NODE_ENV`: production
+   - `JWT_SECRET`: [generate a secure random string]
+
 ## Contributing
 
 Feel free to open issues and submit pull requests.

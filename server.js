@@ -5,8 +5,8 @@ const jwt = require("jsonwebtoken");
 const bodyParser = require("body-parser");
 
 const app = express();
-const PORT = 5000;
-const SECRET = "supersecretkey";
+const PORT = process.env.PORT || 5000;
+const SECRET = process.env.JWT_SECRET || "supersecretkey";
 
 // Middleware
 app.use(bodyParser.json());
