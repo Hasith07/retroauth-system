@@ -8,9 +8,24 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 const SECRET = process.env.JWT_SECRET || "supersecretkey";
 
-// Middleware
+// Security middleware
 app.use(bodyParser.json());
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('X-XSS-Protection', '1; mode=block');
+  next();
+});
+
+// Serve static files
 app.use(express.static(path.join(__dirname, "public")));
+
+// Handle SPA routing
+app.get('*', (req, res, next) => {
+  if (req.url.startsWith('/api')) return next();
+  if (req.url.includes('.')) return next();
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
 
 // In-memory stores (demo only)
 const users = [];
