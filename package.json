@@ -7,7 +7,13 @@
     "start": "node src/server.js",
     "dev": "nodemon src/server.js"
   },
-  "keywords": ["retro", "auth", "jwt", "nodejs", "express"],
+  "keywords": [
+    "retro",
+    "auth",
+    "jwt",
+    "nodejs",
+    "express"
+  ],
   "author": "Hasith",
   "license": "ISC",
   "type": "commonjs",
@@ -27,4 +33,3 @@
     "nodemon": "^3.1.10"
   }
 }
-

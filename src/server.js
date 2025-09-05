@@ -195,7 +195,7 @@ app.post("/api/auth/update-profile", authenticateToken, async (req, res) => {
 });
 
 // Handle SPA routing
-app.get('*', (req, res) => {
+app.use((req, res, next) => {
   if (req.url.startsWith('/api')) return next();
   if (req.url.includes('.')) return next();
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
