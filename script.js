@@ -168,7 +168,7 @@ if (updateForm) {
         return;
       }
 
-      const res = await fetch("/api/auth/update-profile", {
+  const res = await fetch(`${config.apiUrl}/auth/update-profile`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -197,7 +197,7 @@ if (updateForm) {
 
 async function loadStats() {
   const token = localStorage.getItem("token");
-  const res = await fetch("/api/auth/stats", {
+  const res = await fetch(`${config.apiUrl}/auth/stats`, {
     headers: { "Authorization": "Bearer " + token }
   });
   const data = await res.json();

@@ -90,8 +90,8 @@ async function saveNote() {
         const token = localStorage.getItem('token');
         const method = currentNote ? 'PUT' : 'POST';
         const url = currentNote 
-            ? `/api/notes/${currentNote._id}`
-            : '/api/notes';
+            ? `${config.apiUrl}/notes/${currentNote.id || currentNote._id}`
+            : `${config.apiUrl}/notes`;
 
         const response = await fetch(url, {
             method,
@@ -127,7 +127,7 @@ async function deleteNote() {
 
     try {
         const token = localStorage.getItem('token');
-        await fetch(`/api/notes/${currentNote._id}`, {
+    await fetch(`${config.apiUrl}/notes/${currentNote.id || currentNote._id}`, {
             method: 'DELETE',
             headers: { 'Authorization': 'Bearer ' + token }
         });
